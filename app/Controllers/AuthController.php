@@ -10,11 +10,16 @@ class AuthController {
     private $userModel;
 
     public function __construct() {
-        session_start(); // ✅ Démarre la session
-        $loader = new FilesystemLoader(__DIR__ . '/../../views');
-        $this->twig = new Environment($loader);
-        $this->userModel = new User();
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start(); // ✅ Démarre la session seulement si aucune n'est active
     }
+
+    $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../../views');
+    $this->twig = new \Twig\Environment($loader);
+
+    $this->userModel = new User();
+}
+
 
     // Afficher et gérer l'inscription
     public function register() {
