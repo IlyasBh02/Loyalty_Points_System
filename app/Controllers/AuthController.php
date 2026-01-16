@@ -11,7 +11,7 @@ class AuthController {
 
     public function __construct() {
     if (session_status() === PHP_SESSION_NONE) {
-        session_start(); // ✅ Démarre la session seulement si aucune n'est active
+        session_start(); // Démarre la session seulement si aucune n'est active
     }
 
     $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../../views');
@@ -28,7 +28,6 @@ class AuthController {
             $email = $_POST['email'];
             $password = $_POST['password'];
 
-            // On utilise create() car register() est commentée
             if ($this->userModel->create($email, $password, $name)) {
                 header('Location: /login');
                 exit;
@@ -66,9 +65,9 @@ class AuthController {
     }
 
     public function logout() {
-        session_start();           // ✅ Assurer que la session est démarrée
-        $_SESSION = [];            // ✅ Nettoyer toutes les variables de session
-        session_destroy();         // ✅ Détruire la session
+        session_start(); 
+        $_SESSION = [];
+        session_destroy();
         header('Location: /login');
         exit;
     }
