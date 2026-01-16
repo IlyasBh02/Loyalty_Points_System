@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon Dashboard - Loyalty System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/dashboard">Accueil</a> | <a href="/logout">Déconnexion</a>
+    </nav>
+
+    <main>
+        <h1>Bienvenue, {{ user_name }} !</h1>
+        
+        <div class="card">
+            <h2>Votre Solde de Points</h2>
+            <p class="points-display">
+                <strong>{{ points|number_format }}</strong> points
+            </p>
+        </div>
+    </main>
+</body>
+</html>

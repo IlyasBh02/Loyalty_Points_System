@@ -8,16 +8,16 @@ class DashboardController {
     private $twig;
 
     public function __construct() {
-        // On configure Twig
+        // configure Twig
         $loader = new FilesystemLoader(__DIR__ . '/../../views');
         $this->twig = new Environment($loader);
     }
 
     public function index() {
-        // Plus tard, on récupérera les points depuis le modèle ici
+        // after on recipir les points depuis le modele 
         $userPoints = 1250; 
 
-        // On affiche la vue
+        // affiche la vue
         echo $this->twig->render('dashboard.twig', [
             'points' => $userPoints,
             'user_name' => 'Ilyas'
