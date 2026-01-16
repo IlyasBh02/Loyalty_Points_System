@@ -1,37 +1,50 @@
 <?php
+
 namespace App\Models;
 
 use App\Core\Database;
 use PDO;
 
-class User {
-    private $db;
+class User
+{
+    private PDO $db;
 
-    public function __construct() {
+    public function __construct()
+    {
+        // ✅ Utilisation du singleton Database
         $this->db = Database::getConnection();
     }
 
-    public function register($name, $email, $password) {
-        $hash = password_hash($password, PASSWORD_DEFAULT); // Sécurité !
-        $sql = "INSERT INTO users (name, email, password_hash) VALUES (:name, :email, :hash)";
-        $stmt = $this->db->prepare($sql);
+    // Chercher un user par email
+    public function findByEmail(string $email): ?array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM users WHERE email = :email");
+        $stmt->execute(['email' => $email]);
+        return $stmt->fetch() ?: null;
+    }
+
+    // Créer un nouvel utilisateur
+    public function create(string $email, string $password, string $name)
+    {
+        $password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+        $stmt = $this->db->prepare("
+            INSERT INTO users (email, password_hash, name)
+            VALUES (:email, :password_hash, :name)
+        ");
+
         return $stmt->execute([
-            'name' => $name,
             'email' => $email,
-            'hash' => $hash
+            'password_hash' => $password_hash,
+            'name' => $name
         ]);
     }
 
-    // public function findByEmail($email) {
-    //     $stmt = $this->db->prepare("SELECT * FROM users WHERE email = :email");
-    //     $stmt->execute(['email' => $email]);
-    //     return $stmt->fetch(PDO::FETCH_ASSOC);
-    // }
-
-    public function findById($id) {
-    $stmt = $this->db->prepare("SELECT * FROM users WHERE id = :id");
-    $stmt->execute(['id' => $id]);
-    return $stmt->fetch(\PDO::FETCH_ASSOC);
-}
-
+    // Chercher un user par ID
+    public function findById(int $id): ?array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM users WHERE id = :id");
+        $stmt->execute(['id' => $id]);
+        return $stmt->fetch() ?: null;
+    }
 }

@@ -10,6 +10,7 @@ class AuthController {
     private $userModel;
 
     public function __construct() {
+        session_start(); // ✅ Démarre la session
         $loader = new FilesystemLoader(__DIR__ . '/../../views');
         $this->twig = new Environment($loader);
         $this->userModel = new User();
@@ -22,12 +23,18 @@ class AuthController {
             $email = $_POST['email'];
             $password = $_POST['password'];
 
-            if ($this->userModel->register($name, $email, $password)) {
+            // On utilise create() car register() est commentée
+            if ($this->userModel->create($email, $password, $name)) {
                 header('Location: /login');
                 exit;
+            } else {
+                $error = "Erreur lors de l'inscription";
             }
         }
-        echo $this->twig->render('auth/register.twig');
+
+        echo $this->twig->render('auth/register.twig', [
+            'error' => $error ?? null
+        ]);
     }
 
     // Afficher et gérer la connexion
@@ -47,11 +54,17 @@ class AuthController {
                 $error = "Identifiants incorrects";
             }
         }
-        echo $this->twig->render('auth/login.twig', ['error' => $error ?? null]);
+
+        echo $this->twig->render('auth/login.twig', [
+            'error' => $error ?? null
+        ]);
     }
 
     public function logout() {
-        session_destroy();
+        session_start();           // ✅ Assurer que la session est démarrée
+        $_SESSION = [];            // ✅ Nettoyer toutes les variables de session
+        session_destroy();         // ✅ Détruire la session
         header('Location: /login');
+        exit;
     }
 }
