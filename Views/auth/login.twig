@@ -1,0 +1,18 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>Connexion</h2>
+    
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="/login">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Mot de passe" required>
+        <button type="submit">Se connecter</button>
+    </form>
+    <p>Pas encore membre ? <a href="/register">Inscrivez-vous ici</a></p>
+</div>
+{% endblock %}
